@@ -48,7 +48,7 @@
             </intent-filter>
         </receiver>
 
-        <!-- NLS service entry — added in Phase 3 -->
+        <!-- NLS service auto-merged from notification_listener_service package manifest -->
 
         <!-- Accessibility service entry — added in Phase 8 -->
 

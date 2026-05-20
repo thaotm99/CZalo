@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 import '../models/driver_route.dart';
+import '../services/goong_geocoding_service.dart';
 import '../services/permission_service.dart';
-import 'home-screen.dart';
+import '../utils/abbreviation_normalizer.dart';
+import 'home_screen.dart';
 
 // Phase 2 implements full setup flow with permission guidance.
 class SetupScreen extends StatefulWidget {
@@ -28,9 +30,22 @@ class _SetupScreenState extends State<SetupScreen> {
     if (!_formKey.currentState!.validate()) return;
     setState(() => _saving = true);
 
+    final pickupText = _pickupCtrl.text.trim();
+    final dropoffText = _dropoffCtrl.text.trim();
+    // Geocode once at setup — coords cached in SharedPreferences for Phase 6 radius check
+    final pickupCoord = await GoongGeocodingService.geocode(
+      AbbreviationNormalizer.normalize(pickupText),
+    );
+    final dropoffCoord = await GoongGeocodingService.geocode(
+      AbbreviationNormalizer.normalize(dropoffText),
+    );
     await DriverRoute.save(DriverRoute(
-      pickupText: _pickupCtrl.text.trim(),
-      dropoffText: _dropoffCtrl.text.trim(),
+      pickupText: pickupText,
+      dropoffText: dropoffText,
+      pickupLat: pickupCoord?.lat,
+      pickupLng: pickupCoord?.lng,
+      dropoffLat: dropoffCoord?.lat,
+      dropoffLng: dropoffCoord?.lng,
     ));
 
     final granted = await PermissionService.isNotificationListenerGranted();

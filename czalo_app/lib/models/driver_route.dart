@@ -1,4 +1,5 @@
 import 'package:shared_preferences/shared_preferences.dart';
+import 'app_lat_lng.dart';
 
 class DriverRoute {
   final String pickupText;
@@ -20,6 +21,11 @@ class DriverRoute {
 
   bool get isConfigured => pickupText.isNotEmpty && dropoffText.isNotEmpty;
   bool get hasCoordinates => pickupLat != null && dropoffLat != null;
+
+  AppLatLng? get pickupCoord =>
+      pickupLat != null && pickupLng != null ? AppLatLng(lat: pickupLat!, lng: pickupLng!) : null;
+  AppLatLng? get dropoffCoord =>
+      dropoffLat != null && dropoffLng != null ? AppLatLng(lat: dropoffLat!, lng: dropoffLng!) : null;
 
   static Future<void> save(DriverRoute route) async {
     final prefs = await SharedPreferences.getInstance();

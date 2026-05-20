@@ -1,9 +1,13 @@
+import 'dart:async';
 import 'package:flutter/material.dart';
 import '../models/driver_route.dart';
+import '../models/zalo_message.dart';
+import '../services/filter_pipeline_service.dart';
+import '../services/foreground_task_service.dart';
+import '../services/notification_bridge_service.dart';
 import '../services/permission_service.dart';
-import 'setup-screen.dart';
+import 'setup_screen.dart';
 
-// Phase 2 wires full status indicators and foreground service start.
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
 
@@ -14,16 +18,23 @@ class HomeScreen extends StatefulWidget {
 class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
   bool _nlsGranted = false;
   DriverRoute? _route;
+  StreamSubscription<ZaloMessage>? _msgSub;
 
   @override
   void initState() {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
+    _msgSub = NotificationBridgeService.messageStream.listen(
+      (msg) => FilterPipelineService.process(msg),
+      onError: (e) => debugPrint('[NLS] stream error: $e'),
+      cancelOnError: false,
+    );
     _refresh();
   }
 
   @override
   void dispose() {
+    _msgSub?.cancel();
     WidgetsBinding.instance.removeObserver(this);
     super.dispose();
   }
@@ -36,6 +47,11 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
   Future<void> _refresh() async {
     final granted = await PermissionService.isNotificationListenerGranted();
     final route = await DriverRoute.load();
+    if (granted) {
+      await ForegroundTaskService.startIfNeeded();
+    } else {
+      await ForegroundTaskService.stop();
+    }
     if (mounted) setState(() { _nlsGranted = granted; _route = route; });
   }
 
@@ -80,9 +96,11 @@ class _StatusCard extends StatelessWidget {
             Icon(granted ? Icons.hearing : Icons.hearing_disabled,
                 color: granted ? Colors.green : Colors.red, size: 32),
             const SizedBox(width: 16),
-            Text(
-              granted ? 'Đang lắng nghe Zalo...' : 'Chưa cấp quyền — nhấn Đổi tuyến để cấp',
-              style: TextStyle(fontSize: 15, color: granted ? Colors.green.shade800 : Colors.red.shade800),
+            Expanded(
+              child: Text(
+                granted ? 'Đang lắng nghe Zalo...' : 'Chưa cấp quyền — nhấn Đổi tuyến để cấp',
+                style: TextStyle(fontSize: 15, color: granted ? Colors.green.shade800 : Colors.red.shade800),
+              ),
             ),
           ],
         ),
