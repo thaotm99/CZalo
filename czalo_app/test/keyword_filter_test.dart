@@ -3,10 +3,9 @@ import 'package:czalo_app/models/zalo_message.dart';
 import 'package:czalo_app/services/keyword_filter_service.dart';
 
 ZaloMessage _msg(String text) => ZaloMessage(
+      id: 0,
       sender: 'test',
       text: text,
-      timestamp: DateTime(2025),
-      source: 'nls',
     );
 
 void main() {

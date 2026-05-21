@@ -8,9 +8,10 @@ class NotificationBridgeService {
     _stream ??= NotificationListenerService.notificationsStream
         .where((event) => event.packageName == 'com.zing.zalo')
         .map((event) => ZaloMessage(
+              id: DateTime.now().millisecondsSinceEpoch,
               sender: event.title ?? '',
               text: event.content ?? '',
-              timestamp: DateTime.now(),
+              ts: DateTime.now().millisecondsSinceEpoch,
               source: 'nls',
             ))
         .where((msg) => msg.hasContent);

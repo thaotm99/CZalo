@@ -40,6 +40,18 @@ dependencies:
   # Route config persistence
   shared_preferences: ^2.3.0
 
+  # State management
+  flutter_riverpod: ^2.6.1
+
+  # Declarative navigation
+  go_router: ^14.6.2
+
+  # Be Vietnam Pro font
+  google_fonts: ^6.2.1
+
+  # Deep-link to Zalo (auto-reply)
+  url_launcher: ^6.3.1
+
 dev_dependencies:
   flutter_test:
     sdk: flutter

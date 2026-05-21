@@ -3,10 +3,9 @@ import 'package:czalo_app/models/zalo_message.dart';
 import 'package:czalo_app/utils/dedup_tracker.dart';
 
 ZaloMessage _msg(String sender, String text) => ZaloMessage(
+      id: DateTime.now().microsecondsSinceEpoch,
       sender: sender,
       text: text,
-      timestamp: DateTime(2025),
-      source: 'nls',
     );
 
 void main() {

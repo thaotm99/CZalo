@@ -1,32 +1,41 @@
 import 'package:flutter/material.dart';
-import 'models/driver_route.dart';
-import 'screens/home_screen.dart';
-import 'screens/setup_screen.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'services/alert_service.dart';
 import 'services/foreground_task_service.dart';
+import 'router/app_router.dart';
+import 'store/app_providers.dart';
+import 'theme/cz_theme.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   ForegroundTaskService.init();
   await AlertService.init();
-  final route = await DriverRoute.load();
-  runApp(CzaloApp(startAtHome: route?.isConfigured == true));
+  runApp(const ProviderScope(child: CzaloApp()));
 }
 
-class CzaloApp extends StatelessWidget {
-  final bool startAtHome;
-  const CzaloApp({super.key, required this.startAtHome});
+class CzaloApp extends ConsumerStatefulWidget {
+  const CzaloApp({super.key});
+
+  @override
+  ConsumerState<CzaloApp> createState() => _CzaloAppState();
+}
+
+class _CzaloAppState extends ConsumerState<CzaloApp> {
+  @override
+  void initState() {
+    super.initState();
+    // Boot: load persisted state from SharedPreferences
+    ref.read(appProvider.notifier).boot();
+  }
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      title: 'Czalo',
+    final router = ref.watch(routerProvider);
+    return MaterialApp.router(
+      title: 'CZalo',
       debugShowCheckedModeBanner: false,
-      theme: ThemeData(
-        colorScheme: ColorScheme.fromSeed(seedColor: Colors.teal),
-        useMaterial3: true,
-      ),
-      home: startAtHome ? const HomeScreen() : const SetupScreen(),
+      theme: buildCzTheme(),
+      routerConfig: router,
     );
   }
 }
