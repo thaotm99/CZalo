@@ -1,0 +1,1 @@
+- [Czalo Backend Patterns](project-czalo-backend-patterns.md) — TransformInterceptor wrapping, missing filterEnabled field, paginated messages shape, throttle limit on auth, passwordHash leak

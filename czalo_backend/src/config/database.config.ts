@@ -15,8 +15,8 @@ export const databaseConfig = (config: ConfigService): TypeOrmModuleOptions => (
   password: config.get('DB_PASSWORD', 'password'),
   database: config.get('DB_DATABASE', 'czalo_db'),
   entities: [User, UserSettings, Keyword, Message, Subscription, PushToken],
-  // Only sync in development — use migration SQL in production
-  synchronize: config.get('NODE_ENV') === 'development',
+  // Sync schema in dev/test — never in production
+  synchronize: config.get('NODE_ENV') !== 'production',
   logging: config.get('NODE_ENV') === 'development',
   ssl: config.get('NODE_ENV') === 'production' ? { rejectUnauthorized: false } : false,
 });
