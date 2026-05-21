@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>CZalo · Prototype</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+
+<style>
+  html, body { margin: 0; padding: 0; height: 100%; font-family: "Be Vietnam Pro", system-ui, sans-serif; background: #f0eee9; }
+  body, * { box-sizing: border-box; }
+  #root { height: 100%; }
+  button { font-family: inherit; }
+  input, textarea { font-family: inherit; }
+
+  /* CZalo animations */
+  @keyframes cz-spin { to { transform: rotate(360deg); } }
+  @keyframes cz-pulse {
+    0%, 100% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.5); opacity: 0.3; }
+  }
+  @keyframes cz-wave-0 { 0%,100% { height: 6px } 50% { height: 18px } }
+  @keyframes cz-wave-1 { 0%,100% { height: 8px } 50% { height: 22px } }
+  @keyframes cz-wave-2 { 0%,100% { height: 10px } 50% { height: 16px } }
+  @keyframes cz-ripple {
+    0% { transform: scale(0.3) rotate(45deg); opacity: 1; }
+    100% { transform: scale(1.6) rotate(45deg); opacity: 0; }
+  }
+  @keyframes cz-ripple-big {
+    0% { transform: scale(0.6); opacity: 0.8; }
+    100% { transform: scale(1.2); opacity: 0; }
+  }
+  @keyframes cz-slide-in {
+    from { transform: translateY(-120%); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+  }
+  @keyframes cz-slide-up {
+    from { transform: translateY(40px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+  }
+  @keyframes cz-fade-in {
+    from { opacity: 0; } to { opacity: 1; }
+  }
+  @keyframes cz-bounce-in {
+    0% { transform: scale(0.85); opacity: 0; }
+    60% { transform: scale(1.04); opacity: 1; }
+    100% { transform: scale(1); }
+  }
+  @keyframes cz-toast-in {
+    from { transform: translateY(20px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+  }
+  @keyframes cz-countdown {
+    from { width: 100%; }
+    to { width: 0; }
+  }
+
+  /* Hide scrollbars inside phone frames */
+  .dc-card *::-webkit-scrollbar { display: none; }
+  .dc-card * { scrollbar-width: none; }
+</style>
+</head>
+<body>
+<div id="root"></div>
+
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+
+<!-- starters -->
+<script type="text/babel" src="starters/ios-frame.jsx"></script>
+<script type="text/babel" src="starters/android-frame.jsx"></script>
+<script type="text/babel" src="starters/design-canvas.jsx"></script>
+<script type="text/babel" src="starters/tweaks-panel.jsx"></script>
+
+<!-- data + state -->
+<script src="js/data.js"></script>
+<script type="text/babel" src="js/store.jsx"></script>
+<script type="text/babel" src="js/icons.jsx"></script>
+
+<!-- screens -->
+<script type="text/babel" src="js/screens-onboarding.jsx"></script>
+<script type="text/babel" src="js/screens-home.jsx"></script>
+<script type="text/babel" src="js/screens-messages.jsx"></script>
+<script type="text/babel" src="js/screens-settings.jsx"></script>
+<script type="text/babel" src="js/screens-rest.jsx"></script>
+
+<!-- notice + app shell -->
+<script type="text/babel" src="js/notice.jsx"></script>
+<script type="text/babel" src="js/app.jsx"></script>
+
+<!-- root mount -->
+<script type="text/babel" src="js/root.jsx"></script>
+</body>
+</html>

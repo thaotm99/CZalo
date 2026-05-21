@@ -10,6 +10,7 @@ import '../../components/tag_chip.dart';
 import '../../components/voice_indicator.dart';
 import '../../store/app_providers.dart';
 import '../../store/app_state.dart';
+import 'api_keys_screen.dart';
 
 part 'settings_helpers.dart';
 
@@ -106,6 +107,24 @@ class SettingsScreen extends ConsumerWidget {
             CzSection(
               title: 'THÔNG BÁO',
               child: _NoticeCard(state: state, notifier: notifier),
+            ),
+            const SizedBox(height: 20),
+
+            // Section 7 — API Keys
+            CzSection(
+              title: 'TÍCH HỢP AI',
+              child: CzCard(
+                child: ListTile(
+                  leading: const Icon(Icons.key_rounded, color: CzColors.accent),
+                  title: Text('API Keys', style: CzText.body(size: 14)),
+                  subtitle: Text('Gemini & Goong Maps', style: CzText.body(size: 12, color: CzColors.muted)),
+                  trailing: const Icon(Icons.chevron_right, color: CzColors.muted),
+                  contentPadding: const EdgeInsets.symmetric(horizontal: 12, vertical: 2),
+                  onTap: () => Navigator.of(context).push(
+                    MaterialPageRoute(builder: (_) => const ApiKeysScreen()),
+                  ),
+                ),
+              ),
             ),
             const SizedBox(height: 32),
           ],

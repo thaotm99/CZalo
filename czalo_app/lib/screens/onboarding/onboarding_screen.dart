@@ -130,18 +130,21 @@ class _OnboardingHeader extends StatelessWidget {
                 size: 16, color: CzColors.accent),
           ),
           const SizedBox(width: 10),
-          Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                'BƯỚC CUỐI',
-                style: CzText.caption(size: 11, color: CzColors.muted),
-              ),
-              Text(
-                'Bạn quan tâm tuyến nào?',
-                style: CzText.display(size: 22),
-              ),
-            ],
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  'BƯỚC CUỐI',
+                  style: CzText.caption(size: 11, color: CzColors.muted),
+                ),
+                Text(
+                  'Bạn quan tâm tuyến nào?',
+                  style: CzText.display(size: 22),
+                  overflow: TextOverflow.ellipsis,
+                ),
+              ],
+            ),
           ),
         ],
       ),
@@ -242,6 +245,8 @@ class _InputPill extends StatelessWidget {
                 hintText: 'VD: Hà Nội...',
                 hintStyle: CzText.body(size: 14, color: CzColors.faint),
                 border: InputBorder.none,
+                focusedBorder: InputBorder.none,
+                enabledBorder: InputBorder.none,
                 contentPadding:
                     const EdgeInsets.symmetric(vertical: 12),
               ),

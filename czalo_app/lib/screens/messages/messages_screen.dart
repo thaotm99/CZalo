@@ -117,7 +117,7 @@ class _ConvoRow extends StatelessWidget {
       padding: const EdgeInsets.only(bottom: 8),
       child: CzCard(
         padding: const EdgeInsets.all(12),
-        onTap: () => context.go(Routes.reply),
+        onTap: () => context.push(Routes.reply),
         child: Row(
           children: [
             _Avatar(msg: msg),
@@ -168,7 +168,7 @@ class _MatchRow extends StatelessWidget {
       padding: const EdgeInsets.only(bottom: 8),
       child: CzCard(
         padding: const EdgeInsets.all(12),
-        onTap: () => context.go(Routes.reply),
+        onTap: () => context.push(Routes.reply),
         child: Row(
           children: [
             _Avatar(msg: msg),
@@ -314,13 +314,13 @@ class MessagesScreen extends ConsumerWidget {
             // Segmented tabs
             Row(
               children: [
-                _SegTab(label: 'Tất cả', active: tab == 0,
-                    onTap: () => ref.read(appProvider.notifier).setMsgTab(0)),
-                _SegTab(label: 'Đang canh', active: tab == 1,
+                Expanded(child: _SegTab(label: 'Tất cả', active: tab == 0,
+                    onTap: () => ref.read(appProvider.notifier).setMsgTab(0))),
+                Expanded(child: _SegTab(label: 'Đang canh', active: tab == 1,
                     badge: state.matches.length,
-                    onTap: () => ref.read(appProvider.notifier).setMsgTab(1)),
-                _SegTab(label: 'Lịch sử', active: tab == 2,
-                    onTap: () => ref.read(appProvider.notifier).setMsgTab(2)),
+                    onTap: () => ref.read(appProvider.notifier).setMsgTab(1))),
+                Expanded(child: _SegTab(label: 'Lịch sử', active: tab == 2,
+                    onTap: () => ref.read(appProvider.notifier).setMsgTab(2))),
               ],
             ),
             // Search bar
@@ -345,6 +345,8 @@ class MessagesScreen extends ConsumerWidget {
                           hintText: 'Tìm kiếm...',
                           hintStyle: CzText.body(size: 13, color: CzColors.muted),
                           border: InputBorder.none,
+                          focusedBorder: InputBorder.none,
+                          enabledBorder: InputBorder.none,
                           isDense: true,
                         ),
                       ),

@@ -147,6 +147,8 @@ class _KeywordEditorState extends State<_KeywordEditor> {
                       hintText: 'Thêm từ khoá...',
                       hintStyle: CzText.body(size: 13, color: CzColors.faint),
                       border: InputBorder.none,
+                      focusedBorder: InputBorder.none,
+                      enabledBorder: InputBorder.none,
                       isDense: true,
                       contentPadding: EdgeInsets.zero,
                     ),

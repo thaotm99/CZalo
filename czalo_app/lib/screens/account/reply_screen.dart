@@ -79,19 +79,23 @@ class _ReplyScreenState extends ConsumerState<ReplyScreen> {
               ),
             ),
             const SizedBox(width: 8),
-            Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(sender,
-                    style: CzText.body(
-                        size: 14, weight: FontWeight.w700)),
-                if (group.isNotEmpty)
-                  Text(group,
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(sender,
                       style: CzText.body(
-                          size: 11,
-                          color: CzColors.accent,
-                          weight: FontWeight.w700)),
-              ],
+                          size: 14, weight: FontWeight.w700),
+                      overflow: TextOverflow.ellipsis),
+                  if (group.isNotEmpty)
+                    Text(group,
+                        style: CzText.body(
+                            size: 11,
+                            color: CzColors.accent,
+                            weight: FontWeight.w700),
+                        overflow: TextOverflow.ellipsis),
+                ],
+              ),
             ),
           ],
         ),
@@ -226,6 +230,8 @@ class _ReplyScreenState extends ConsumerState<ReplyScreen> {
                       hintStyle: CzText.body(
                           size: 14, color: CzColors.faint),
                       border: InputBorder.none,
+                      focusedBorder: InputBorder.none,
+                      enabledBorder: InputBorder.none,
                       isDense: true,
                       contentPadding: EdgeInsets.zero,
                     ),

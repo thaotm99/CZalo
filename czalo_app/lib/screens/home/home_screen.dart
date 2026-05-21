@@ -90,7 +90,7 @@ class _MatchRow extends StatelessWidget {
       padding: const EdgeInsets.only(bottom: 8),
       child: CzCard(
         padding: const EdgeInsets.all(12),
-        onTap: () => context.go(Routes.reply),
+        onTap: () => context.push(Routes.reply),
         child: Row(
           children: [
             Stack(
@@ -250,7 +250,11 @@ class _HeroCard extends StatelessWidget {
             const SizedBox(height: 12),
             Row(
               children: [
-                Text('Đang lắng nghe', style: CzText.display(size: 22)),
+                Flexible(
+                  child: Text('Đang lắng nghe',
+                      style: CzText.display(size: 22),
+                      overflow: TextOverflow.ellipsis),
+                ),
                 if (listening && keywords.isNotEmpty) ...[
                   const SizedBox(width: 4),
                   Text('/ ${keywords.length} từ khoá',

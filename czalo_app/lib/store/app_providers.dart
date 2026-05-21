@@ -229,12 +229,25 @@ class AppNotifier extends StateNotifier<AppState> {
 
   // ── Accept ride (deep-link to Zalo) ──────────────────────────────────────
   void acceptCuoc(ZaloMessage msg) {
+    final now = DateTime.now();
+    final timeStr =
+        '${now.hour.toString().padLeft(2, '0')}:${now.minute.toString().padLeft(2, '0')}';
+    final entry = HistoryEntry(
+      id: 'a${msg.id}',
+      time: timeStr,
+      date: 'Hôm nay',
+      sender: msg.sender,
+      group: msg.group,
+      text: msg.text.length > 60 ? '${msg.text.substring(0, 60)}...' : msg.text,
+      status: RideStatus.accepted,
+    );
     state = state.copyWith(
       clearNotice: true,
+      history: [entry, ...state.history],
       toast: ToastData(
         sender: msg.sender,
         text: state.autoReplyTemplate,
-        ts: DateTime.now().millisecondsSinceEpoch,
+        ts: now.millisecondsSinceEpoch,
       ),
     );
     // Actual deep-link launched by UI layer (url_launcher)

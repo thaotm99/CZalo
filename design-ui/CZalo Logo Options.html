@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>CZalo · Logo Options</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+<style>
+  html, body { margin: 0; padding: 0; height: 100%; font-family: "Be Vietnam Pro", system-ui, sans-serif; background: #f0eee9; }
+  body, * { box-sizing: border-box; }
+  #root { height: 100%; }
+  button { font-family: inherit; }
+</style>
+</head>
+<body>
+<div id="root"></div>
+
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+
+<script type="text/babel" src="starters/design-canvas.jsx"></script>
+<script type="text/babel" src="starters/tweaks-panel.jsx"></script>
+<script type="text/babel" src="js/icons.jsx"></script>
+<script type="text/babel" src="js/logos.jsx"></script>
+
+<script type="text/babel">
+const TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{
+  "accent": "#2F80FF",
+  "showAppIcon": true,
+  "showHomeRow": true
+}/*EDITMODE-END*/;
+
+const styles = {
+  card: {
+    background: '#fff', borderRadius: 18, padding: '24px 20px',
+    boxShadow: '0 1px 0 rgba(15,23,42,0.04), 0 4px 14px rgba(15,23,42,0.06)',
+    border: '1px solid rgba(15,23,42,0.04)',
+    fontFamily: '"Be Vietnam Pro", system-ui',
+    height: '100%', display: 'flex', flexDirection: 'column', gap: 18,
+  },
+  name: { fontSize: 18, fontWeight: 800, color: '#0F172A', letterSpacing: -0.3 },
+  badge: {
+    display: 'inline-flex', padding: '2px 8px', borderRadius: 999,
+    background: '#FEF3C7', color: '#92400E', fontSize: 10.5, fontWeight: 700,
+    letterSpacing: 0.4, textTransform: 'uppercase', marginLeft: 6,
+  },
+  concept: { fontSize: 13, color: '#475569', lineHeight: 1.5 },
+  row: {
+    display: 'flex', alignItems: 'center', gap: 16,
+    padding: '14px 16px', borderRadius: 14,
+  },
+  rowLabel: { fontSize: 10.5, fontWeight: 700, color: '#94A3B8', letterSpacing: 0.5, textTransform: 'uppercase' },
+  rowText: { fontSize: 13, color: '#0F172A', marginTop: 1 },
+};
+
+// One logo concept laid out: large icon, wordmark in context, small in row,
+// monochrome, and concept text.
+function LogoCard({ Comp, name, concept, current, accent }) {
+  return (
+    <div style={styles.card}>
+      <div>
+        <div style={{ display: 'flex', alignItems: 'baseline', gap: 4 }}>
+          <span style={styles.name}>{name}</span>
+          {current && <span style={styles.badge}>HIỆN TẠI</span>}
+        </div>
+        <div style={{ ...styles.concept, marginTop: 6 }}>{concept}</div>
+      </div>
+
+      {/* Hero — large icon on light + dark */}
+      <div style={{ display: 'flex', gap: 12 }}>
+        <div style={{
+          flex: 1, background: '#F7F9FC', borderRadius: 16, padding: '28px 0',
+          display: 'flex', justifyContent: 'center', alignItems: 'center',
+        }}>
+          <Comp size={104} color={accent}/>
+        </div>
+        <div style={{
+          flex: 1, background: '#0F172A', borderRadius: 16, padding: '28px 0',
+          display: 'flex', justifyContent: 'center', alignItems: 'center',
+        }}>
+          <Comp size={104} color={accent}/>
+        </div>
+      </div>
+
+      {/* Wordmark inline */}
+      <div style={{
+        display: 'flex', alignItems: 'center', gap: 12,
+        padding: '10px 14px', background: '#F7F9FC', borderRadius: 14,
+      }}>
+        <Comp size={44} color={accent}/>
+        <div>
+          <div style={{ fontSize: 22, fontWeight: 800, color: '#0F172A', letterSpacing: -0.5, lineHeight: 1 }}>CZalo</div>
+          <div style={{ fontSize: 11, color: '#64748B', marginTop: 2 }}>Canh cuốc qua tin nhắn</div>
+        </div>
+      </div>
+
+      {/* Size scale */}
+      <div style={{
+        display: 'flex', alignItems: 'center', gap: 16,
+        padding: '12px 16px', background: '#F7F9FC', borderRadius: 14,
+      }}>
+        <div style={{ flex: 1 }}>
+          <div style={styles.rowLabel}>Cỡ nhỏ</div>
+          <div style={styles.rowText}>App tab bar / list</div>
+        </div>
+        <Comp size={20} color={accent}/>
+        <Comp size={28} color={accent}/>
+        <Comp size={36} color={accent}/>
+      </div>
+
+      {/* Mono variant */}
+      <div style={{
+        display: 'flex', alignItems: 'center', gap: 16,
+        padding: '12px 16px', background: '#F7F9FC', borderRadius: 14,
+      }}>
+        <div style={{ flex: 1 }}>
+          <div style={styles.rowLabel}>Mono</div>
+          <div style={styles.rowText}>In ấn / 1 màu</div>
+        </div>
+        <Comp size={36} color={accent} mono/>
+        <Comp size={36} color="#0F172A" mono/>
+      </div>
+    </div>
+  );
+}
+
+// Wallpaper-style preview — show 6 home screen icons + 1 chosen logo for context
+function HomeRowPreview({ accent }) {
+  const fakeApps = [
+    { label: 'Zalo', bg: '#0068FF' },
+    { label: 'Maps', bg: '#34A853' },
+    { label: 'Call', bg: '#10B981' },
+    { label: 'Music', bg: '#FF3B30' },
+    { label: 'Cam', bg: '#5856D6' },
+  ];
+  return (
+    <div style={{
+      background: 'linear-gradient(135deg, #1e293b, #0f172a)', borderRadius: 24,
+      padding: 28, display: 'flex', flexDirection: 'column', gap: 20,
+      fontFamily: '"Be Vietnam Pro", system-ui',
+    }}>
+      <div style={{ color: '#fff', fontSize: 14, fontWeight: 700, letterSpacing: 0.3, opacity: 0.6 }}>
+        TRÊN MÀN HÌNH ĐIỆN THOẠI
+      </div>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(6, 1fr)', gap: 24, alignItems: 'flex-start' }}>
+        {window.LOGO_OPTIONS.slice(0, 6).map(({ id, Comp, name }) => (
+          <div key={id} style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 6 }}>
+            <Comp size={68} color={accent}/>
+            <div style={{ fontSize: 11, color: '#fff', fontWeight: 500, opacity: 0.85, textAlign: 'center' }}>{name}</div>
+          </div>
+        ))}
+      </div>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(6, 1fr)', gap: 24, alignItems: 'flex-start' }}>
+        {window.LOGO_OPTIONS.slice(6).map(({ id, Comp, name }) => (
+          <div key={id} style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 6 }}>
+            <Comp size={68} color={accent}/>
+            <div style={{ fontSize: 11, color: '#fff', fontWeight: 500, opacity: 0.85, textAlign: 'center' }}>{name}</div>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+function Root() {
+  const [t, setTweak] = useTweaks(TWEAK_DEFAULTS);
+  return (
+    <>
+      <DesignCanvas>
+        <DCSection
+          id="concepts"
+          title="10 phương án logo CZalo"
+          subtitle="Mỗi option mô tả 1 ý tưởng khác nhau — chọn 1-2 hướng bạn thích, mình sẽ apply vào app.">
+          {window.LOGO_OPTIONS.map(({ id, Comp, name, concept, current }) => (
+            <DCArtboard key={id} id={id} label={`${name}${current ? ' · hiện tại' : ''}`} width={420} height={520}>
+              <LogoCard Comp={Comp} name={name} concept={concept} current={current} accent={t.accent}/>
+            </DCArtboard>
+          ))}
+        </DCSection>
+
+        {t.showHomeRow && (
+          <DCSection id="overview" title="Nhìn tổng quan" subtitle="Tất cả 10 option đặt trên màn hình tối — để so sánh nhanh.">
+            <DCArtboard id="grid-all" label="So sánh 10 option" width={920} height={520}>
+              <HomeRowPreview accent={t.accent}/>
+            </DCArtboard>
+          </DCSection>
+        )}
+      </DesignCanvas>
+
+      <TweaksPanel>
+        <TweakSection label="Màu chủ đạo"/>
+        <TweakColor label="Accent" value={t.accent}
+          options={['#2F80FF', '#00B894', '#F2994A', '#7A5AE0', '#E84393', '#0F172A']}
+          onChange={(v) => setTweak('accent', v)}/>
+        <TweakSection label="Hiển thị"/>
+        <TweakToggle label="Hiện grid tổng quan" value={t.showHomeRow}
+          onChange={(v) => setTweak('showHomeRow', v)}/>
+      </TweaksPanel>
+    </>
+  );
+}
+
+const root = ReactDOM.createRoot(document.getElementById('root'));
+root.render(<Root/>);
+</script>
+</body>
+</html>

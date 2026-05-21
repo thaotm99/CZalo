@@ -50,7 +50,19 @@
 
         <!-- NLS service auto-merged from notification_listener_service package manifest -->
 
-        <!-- Accessibility service entry — added in Phase 8 -->
+        <!-- Accessibility fallback — reads Zalo content when NLS preview is disabled -->
+        <service
+            android:name=".services.ZaloAccessibilityService"
+            android:exported="true"
+            android:label="Czalo Message Reader"
+            android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE">
+            <intent-filter>
+                <action android:name="android.accessibilityservice.AccessibilityService" />
+            </intent-filter>
+            <meta-data
+                android:name="android.accessibilityservice"
+                android:resource="@xml/accessibility_service_config" />
+        </service>
 
         <meta-data
             android:name="flutterEmbedding"

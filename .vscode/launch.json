@@ -1,0 +1,30 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Czalo (Android Emulator)",
+      "request": "launch",
+      "type": "dart",
+      "program": "czalo_app/lib/main.dart",
+      "flutterMode": "debug",
+      "deviceId": "emulator-5554",
+      "args": ["--hot"]
+    },
+    {
+      "name": "Czalo (Android - Any Device)",
+      "request": "launch",
+      "type": "dart",
+      "program": "czalo_app/lib/main.dart",
+      "flutterMode": "debug",
+      "args": ["--hot"]
+    },
+    {
+      "name": "Czalo (Profile)",
+      "request": "launch",
+      "type": "dart",
+      "program": "czalo_app/lib/main.dart",
+      "flutterMode": "profile",
+      "deviceId": "emulator-5554"
+    }
+  ]
+}

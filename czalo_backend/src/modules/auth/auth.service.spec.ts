@@ -140,10 +140,46 @@ describe('AuthService', () => {
       });
     });
 
+    it('stores null for zaloRefreshToken when refreshToken not provided', async () => {
+      const { service, userRepo } = await buildModule();
+      userRepo.update.mockResolvedValue(undefined);
+
+      await service.linkZalo('u1', { zaloUserId: 'z123', accessToken: 'zalo-at' });
+      const call = userRepo.update.mock.calls[0][1];
+      expect(call.zaloRefreshToken).toBeNull();
+    });
+
     it('throws NotFoundException when no Zalo token stored', async () => {
       const { service, userRepo } = await buildModule();
       userRepo.findOne.mockResolvedValue({ id: 'u1', zaloAccessToken: null });
       await expect(service.getZaloTokens('u1')).rejects.toThrow(NotFoundException);
+    });
+
+    it('decrypts and returns both tokens from getZaloTokens', async () => {
+      const { service, userRepo } = await buildModule();
+      // Pre-encrypt tokens using same key the mock ConfigService returns ('secret')
+      const { encrypt } = await import('../../common/utils/encryption.util');
+      const encAt = encrypt('real-at', 'secret');
+      const encRt = encrypt('real-rt', 'secret');
+      userRepo.findOne.mockResolvedValue({
+        id: 'u1', zaloAccessToken: encAt, zaloRefreshToken: encRt,
+      });
+
+      const result = await service.getZaloTokens('u1');
+      expect(result.accessToken).toBe('real-at');
+      expect(result.refreshToken).toBe('real-rt');
+    });
+
+    it('returns null refreshToken when zaloRefreshToken not stored', async () => {
+      const { service, userRepo } = await buildModule();
+      const { encrypt } = await import('../../common/utils/encryption.util');
+      const encAt = encrypt('real-at', 'secret');
+      userRepo.findOne.mockResolvedValue({
+        id: 'u1', zaloAccessToken: encAt, zaloRefreshToken: null,
+      });
+
+      const result = await service.getZaloTokens('u1');
+      expect(result.refreshToken).toBeNull();
     });
   });
 });

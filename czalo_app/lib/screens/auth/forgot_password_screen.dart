@@ -301,6 +301,8 @@ class _Step0State extends State<_Step0> {
                         hintText: '0912 345 678',
                         hintStyle: CzText.body(size: 15, color: CzColors.faint),
                         border: InputBorder.none,
+                        focusedBorder: InputBorder.none,
+                        enabledBorder: InputBorder.none,
                         contentPadding: const EdgeInsets.symmetric(
                           horizontal: 12, vertical: 14),
                       ),
@@ -627,6 +629,8 @@ class _PassFieldState extends State<_PassField> {
                 hintText: widget.hint,
                 hintStyle: CzText.body(size: 15, color: CzColors.faint),
                 border: InputBorder.none,
+                focusedBorder: InputBorder.none,
+                enabledBorder: InputBorder.none,
                 contentPadding: const EdgeInsets.symmetric(
                     horizontal: 12, vertical: 14),
               ),

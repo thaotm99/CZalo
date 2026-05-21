@@ -249,6 +249,8 @@ class _FieldState extends State<_Field> {
                 hintStyle:
                     CzText.body(size: 15, color: CzColors.faint),
                 border: InputBorder.none,
+                focusedBorder: InputBorder.none,
+                enabledBorder: InputBorder.none,
                 contentPadding: const EdgeInsets.symmetric(
                     horizontal: 12, vertical: 14),
               ),

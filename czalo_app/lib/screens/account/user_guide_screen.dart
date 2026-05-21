@@ -97,16 +97,18 @@ class UserGuideScreen extends StatelessWidget {
                   const Icon(Icons.menu_book_rounded,
                       size: 32, color: CzColors.accent),
                   const SizedBox(width: 12),
-                  Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text('Hướng dẫn sử dụng',
-                          style: CzText.body(
-                              size: 16, weight: FontWeight.w700)),
-                      Text('6 bước để canh cuốc thông minh',
-                          style: CzText.body(
-                              size: 13, color: CzColors.muted)),
-                    ],
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text('Hướng dẫn sử dụng',
+                            style: CzText.body(
+                                size: 16, weight: FontWeight.w700)),
+                        Text('6 bước để canh cuốc thông minh',
+                            style: CzText.body(
+                                size: 13, color: CzColors.muted)),
+                      ],
+                    ),
                   ),
                 ],
               ),
@@ -202,16 +204,18 @@ class UserGuideScreen extends StatelessWidget {
                   const Icon(Icons.support_agent,
                       size: 24, color: CzColors.accent),
                   const SizedBox(width: 12),
-                  Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text('Cần hỗ trợ thêm?',
-                          style: CzText.body(
-                              size: 14, weight: FontWeight.w700)),
-                      Text('Liên hệ qua Zalo OA: CZalo Support',
-                          style: CzText.body(
-                              size: 13, color: CzColors.muted)),
-                    ],
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text('Cần hỗ trợ thêm?',
+                            style: CzText.body(
+                                size: 14, weight: FontWeight.w700)),
+                        Text('Liên hệ qua Zalo OA: CZalo Support',
+                            style: CzText.body(
+                                size: 13, color: CzColors.muted)),
+                      ],
+                    ),
                   ),
                 ],
               ),

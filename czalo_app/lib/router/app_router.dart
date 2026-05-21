@@ -61,15 +61,15 @@ final routerProvider = Provider<GoRouter>((ref) {
           loc == Routes.qrLink || loc == Routes.onboarding;
 
       if (!app.authed) {
-        if (onAuth || onSplash) return null;
+        if (onAuth) return null;
         return Routes.login;
       }
       if (!app.linked) {
-        if (loc == Routes.qrLink || onSplash) return null;
+        if (loc == Routes.qrLink) return null;
         return Routes.qrLink;
       }
       if (!app.onboarded) {
-        if (loc == Routes.onboarding || onSplash) return null;
+        if (loc == Routes.onboarding) return null;
         return Routes.onboarding;
       }
       // Fully onboarded — redirect away from pre-app screens
